@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HamzxOfficial.com</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* VARIABEL CSS */
+        :root {
+            --primary-color: #4a00e0;
+            --secondary-color: #8e2de2;
+            --accent-color: #ff4081;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --info-color: #17a2b8;
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --shadow-extra-heavy: 0 15px 35px rgba(0, 0, 0, 0.2);
+            --border-radius: 8px;
+            --border-radius-lg: 15px;
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), #ff6b95);
+            --gradient-dark: linear-gradient(135deg, #2c3e50, #34495e);
+            --gradient-light: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            --gradient-success: linear-gradient(135deg, var(--success-color), #20c997);
+            --gradient-warning: linear-gradient(135deg, var(--warning-color), #fd7e14);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            transition: left var(--transition-medium);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+        }
+
+        .btn-warning {
+            background: var(--gradient-warning);
+        }
+
+        /* HEADER STYLES */
+        header {
+            background: white;
+            box-shadow: var(--shadow-light);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all var(--transition-fast);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-menu a {
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-color);
+            margin: 5px;
+            transition: all var(--transition-fast);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,160L48,170.7C96,181,192,203,288,192C384,181,480,139,576,138.7C672,139,768,181,864,186.7C960,192,1056,160,1152,138.7C1248,117,1344,107,1392,101.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero .btn {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .hero .btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* FEATURES SECTION */
+        .features {
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: all var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+            transition: all var(--transition-medium);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--gradient-accent);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* PRODUCT TABS */
+        .product-tabs {
+            background: var(--light-color);
+        }
+
+        .tabs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left var(--transition-medium);
+            z-index: -1;
+        }
+
+        .tab-btn.active::before {
+            left: 0;
+        }
+
+        .tab-btn.active {
+            color: white;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* PRODUCTS SECTION */
+        .products {
+            background: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all var(--transition-medium);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-extra-heavy);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .product-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-header h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-features {
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .product-footer {
+            padding: 0 20px 20px;
+        }
+
+        /* VIDEO PREVIEW SECTION */
+        .video-preview {
+            background: var(--light-color);
+        }
+
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all var(--transition-medium);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .video-placeholder {
+            height: 200px;
+            background: var(--gradient-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            z-index: 1;
+            transition: all var(--transition-medium);
+        }
+
+        .video-card:hover .play-icon {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* TESTIMONIALS SECTION */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform var(--transition-medium);
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 20px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            gap: 10px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            background: var(--light-color);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all var(--transition-medium);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--gradient-accent);
+        }
+
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-light);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 0, 224, 0.1);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            transition: all var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-medium);
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(74, 0, 224, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(74, 0, 224, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 5px rgba(74, 0, 224, 0.5);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* RESPONSIVE STYLES */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: right var(--transition-medium);
+                box-shadow: var(--shadow-heavy);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .hamburger.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .hamburger.active div:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .tabs-header {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* SPECIAL EFFECTS */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        .rotate {
+            animation: rotate 2s linear infinite;
+        }
+
+        .glow {
+            animation: glow 2s infinite;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--primary-color);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typewriter 3s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all var(--transition-medium);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all var(--transition-medium);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all var(--transition-medium);
+        }
+
+        .fade-in.visible,
+        .fade-in-left.visible,
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translate(0);
+        }
+
+        /* LOADING ANIMATION */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* DISCOUNT BADGE */
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* PARTICLE BACKGROUND */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* BACK TO TOP BUTTON */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-medium);
+            z-index: 999;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--gradient-accent);
+        }
+
+        /* COUNTER ANIMATION */
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            transition: color var(--transition-fast);
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        /* NOTIFICATION */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            padding: 15px 25px;
+            background: var(--success-color);
+            color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform var(--transition-medium);
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        /* TIMER */
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .timer-item {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .timer-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Hamzx<span>Official</span></a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#product-tabs">Produk</a></li>
+                    <li><a href="#video-preview">Video</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="particles" id="particles"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>HamzxOfficial Marketplace</h1>
+                <p>Menyediakan berbagai macam jasa dan barang berkualitas dengan harga terjangkau. Dari panel Pterodactyl hingga nomor virtual WhatsApp, semua tersedia di sini!</p>
+                
+                <!-- TIMER DISKON -->
+                <div class="timer" id="discount-timer">
+                    <div class="timer-item">
+                        <div class="timer-value" id="days">00</div>
+                        <div class="timer-label">Hari</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="hours">00</div>
+                        <div class="timer-label">Jam</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="minutes">00</div>
+                        <div class="timer-label">Menit</div>
+                    </div>
+                    <div class="timer-item">
+                        <div class="timer-value" id="seconds">00</div>
+                        <div class="timer-label">Detik</div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#product-tabs" class="btn">Lihat Produk</a>
+                    <a href="#contact" class="btn btn-outline">Hubungi Kami</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih Kami?</h2>
+                <p>Kami menawarkan berbagai keunggulan yang membuat layanan kami menjadi pilihan terbaik</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in-left">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Keamanan Terjamin</h3>
+                    <p>Server private anti rusuh, anti DDOS, anti intip, dan anti patungan untuk keamanan maksimal.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Update Berkala</h3>
+                    <p>Fitur selalu diperbarui secara berkala untuk memastikan Anda mendapatkan yang terbaru.</p>
+                </div>
+                <div class="feature-card fade-in-right">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Tim support siap membantu Anda kapan saja dengan respon yang cepat dan ramah.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT TABS SECTION -->
+    <section class="section product-tabs" id="product-tabs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Produk & Layanan</h2>
+                <p>Temukan berbagai produk dan layanan berkualitas dengan harga terbaik</p>
+            </div>
+            
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="panel">Panel Pterodactyl</button>
+                    <button class="tab-btn" data-tab="func-bug">Func Bug</button>
+                    <button class="tab-btn" data-tab="staff-bug">Staff Bug</button>
+                    <button class="tab-btn" data-tab="virtual-number">Nomor Virtual</button>
+                    <button class="tab-btn" data-tab="badak-wa">Badak WhatsApp</button>
+                </div>
+                
+                <div class="tabs-content">
+                    <!-- PANEL PTERODACTYL TAB -->
+                    <div class="tab-content active" id="panel-tab">
+                        <div class="product-grid">
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Panel Pterodactyl 5GB</h3>
+                                    <div class="product-price">Rp 5.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>5GB Storage</li>
+                                        <li>Server Private</li>
+                                        <li>Anti DDOS</li>
+                                        <li>Anti Intip</li>
+                                        <li>Support 24/7</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Panel Pterodactyl 5GB">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Panel Pterodactyl 10GB</h3>
+                                    <div class="product-price">Rp 10.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>10GB Storage</li>
+                                        <li>Server Private</li>
+                                        <li>Anti DDOS</li>
+                                        <li>Anti Intip</li>
+                                        <li>Support 24/7</li>
+                                        <li>Priority Support</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Panel Pterodactyl 10GB">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Panel Pterodactyl Unlimited</h3>
+                                    <div class="product-price">Rp 15.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Unlimited Storage</li>
+                                        <li>Server Private</li>
+                                        <li>Anti DDOS</li>
+                                        <li>Anti Intip</li>
+                                        <li>Support 24/7</li>
+                                        <li>Priority Support</li>
+                                        <li>Backup Otomatis</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Panel Pterodactyl Unlimited">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FUNC BUG TAB -->
+                    <div class="tab-content" id="func-bug-tab">
+                        <div class="product-grid">
+                            <div class="product-card fade-in">
+                                <div class="discount-badge">DISKON 67%</div>
+                                <div class="product-header">
+                                    <h3>Partner Func Bug</h3>
+                                    <div class="product-price">
+                                        <span style="text-decoration: line-through; color: #999; font-size: 1.2rem;">Rp 30.000</span>
+                                        <span>Rp 10.000</span>
+                                    </div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Get All Func New</li>
+                                        <li>Update Permanen</li>
+                                        <li>Dapat Func Priv</li>
+                                        <li>Dapat Func Delay Invis</li>
+                                        <li>Dapat Func IOS Freeze</li>
+                                        <li>Dan masih banyak lagi</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Partner Func Bug">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- STAFF BUG TAB -->
+                    <div class="tab-content" id="staff-bug-tab">
+                        <div class="product-grid">
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Open Staff Bug</h3>
+                                    <div class="product-price">Rp 30.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Bisa Open Partner</li>
+                                        <li>Bisa Jual Func (Beberapa)</li>
+                                        <li>Dapat Bocoran Celah</li>
+                                        <li>Tanya Apa Saja Tentang Func</li>
+                                        <li>Support Eksklusif</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Open Staff Bug">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- NOMOR VIRTUAL TAB -->
+                    <div class="tab-content" id="virtual-number-tab">
+                        <div class="product-grid">
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Nomor Virtual Indonesia</h3>
+                                    <div class="product-price">Rp 5.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Nomor Indonesia</li>
+                                        <li>Dapat SMS Verifikasi</li>
+                                        <li>Aktif 24 Jam</li>
+                                        <li>Mudah Digunakan</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Nomor Virtual Indonesia">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Nomor Virtual Philipina</h3>
+                                    <div class="product-price">Rp 6.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Nomor Philipina (Recommended)</li>
+                                        <li>Dapat SMS Verifikasi</li>
+                                        <li>Aktif 24 Jam</li>
+                                        <li>Mudah Digunakan</li>
+                                        <li>Stabil dan Terpercaya</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Nomor Virtual Philipina">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                            
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Nomor Virtual Malaysia</h3>
+                                    <div class="product-price">Rp 15.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>Nomor Malaysia</li>
+                                        <li>Dapat SMS Verifikasi</li>
+                                        <li>Aktif 24 Jam</li>
+                                        <li>Mudah Digunakan</li>
+                                        <li>Stabil dan Terpercaya</li>
+                                        <li>Support Priority</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Nomor Virtual Malaysia">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- BADAK WHATSAPP TAB -->
+                    <div class="tab-content" id="badak-wa-tab">
+                        <div class="product-grid">
+                            <div class="product-card fade-in">
+                                <div class="product-header">
+                                    <h3>Badak WhatsApp</h3>
+                                    <div class="product-price">Rp 30.000</div>
+                                </div>
+                                <div class="product-body">
+                                    <ul class="product-features">
+                                        <li>WA Anti Rawan Banned</li>
+                                        <li>Bisa Culik Member</li>
+                                        <li>Bisa Buat Blast</li>
+                                        <li>Bisa Buat Sender Bot</li>
+                                        <li>Fitur Lengkap Lainnya</li>
+                                        <li>Update Berkala</li>
+                                        <li>Support 24/7</li>
+                                    </ul>
+                                </div>
+                                <div class="product-footer">
+                                    <button class="btn" data-product="Badak WhatsApp">Pesan Sekarang</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO PREVIEW SECTION -->
+    <section class="section video-preview" id="video-preview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Video Preview</h2>
+                <p>Lihat preview dari produk dan layanan kami</p>
+            </div>
+            <div class="video-container">
+                <div class="video-card fade-in-left">
+                    <div class="video-placeholder">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Partner Func Bug Preview</h3>
+                        <p>Lihat preview lengkap dari Partner Func Bug yang kami tawarkan dengan diskon spesial.</p>
+                        <a href="https://files.catbox.moe/r1af9o.mp4" target="_blank" class="btn" style="margin-top: 15px;">Tonton Video</a>
+                    </div>
+                </div>
+                <div class="video-card fade-in-right">
+                    <div class="video-placeholder">
+                        <div class="play-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3>staff func </h3>
+                        <p>Lihat staff func hamzx Official </p>
+                        <a href="https://files.catbox.moe/r1af9o.mp4" target="_blank" class="btn" style="margin-top: 15px;">Tonton Video</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimoni Pelanggan</h2>
+                <p>Lihat apa kata pelanggan tentang layanan kami</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">Layanan panel Pterodactyl sangat memuaskan! Server stabil dan harga terjangkau. Recommended banget!</p>
+                            <p class="testimonial-author">- Ahmad, Bandung</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">Func bug yang diberikan update terus dan sangat membantu. Terima kasih HamzxOfficial!</p>
+                            <p class="testimonial-author">- Sari, Jakarta</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">Nomor virtual WhatsApp dari Philipina sangat recommended! Layanan cepat dan responsif.</p>
+                            <p class="testimonial-author">- Rizky, Surabaya</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="testimonial-card">
+                            <p class="testimonial-text">Badak WhatsApp sangat powerful! Fitur culik member dan blast sangat membantu bisnis saya.</p>
+                            <p class="testimonial-author">- Dito, Medan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                    <div class="slider-dot" data-index="3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Jangan ragu untuk menghubungi kami untuk informasi lebih lanjut</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telepon/WhatsApp</h3>
+                            <p><a href="https://wa.me/6285282813565" target="_blank">+62 852-8281-3565</a> (banned)</p>
+                            <p><a href="https://wa.me/639673015984" target="_blank">+63 967-301-5984</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telegram</h3>
+                            <p><a href="https://t.me/HamzOfficial1" target="_blank">@HamzOfficial1</a></p>
+                            <p><a href="https://t.me/HamzOffccc" target="_blank">@HamzOffccc</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Official Channel</h3>
+                            <p><a href="https://whatsapp.com/channel/0029Vb5wrnmIN9iqBTZ5Au0h" target="_blank">Official Channel 1</a></p>
+                            <p><a href="https://whatsapp.com/channel/0029Vb74w5m545uphzfOHs0p" target="_blank">Official Channel 2</a></p>
+                            <p><a href="https://whatsapp.com/channel/0029Vb74w5m545uphzfOHs0p" target="_blank">Testimoni Channel</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subjek" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Pesan" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>HamzxOfficial</h3>
+                    <p>Menyediakan berbagai macam jasa dan barang berkualitas dengan harga terjangkau.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Produk & Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#product-tabs">Panel Pterodactyl</a></li>
+                        <li><a href="#product-tabs">Partner Func Bug</a></li>
+                        <li><a href="#product-tabs">Open Staff Bug</a></li>
+                        <li><a href="#product-tabs">Nomor Virtual WhatsApp</a></li>
+                        <li><a href="#product-tabs">Badak WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kontak</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://wa.me/6285282813565" target="_blank">+62 852-8281-3565</a></li>
+                        <li><a href="https://wa.me/639673015984" target="_blank">+63 967-301-5984</a></li>
+                        <li><a href="https://t.me/HamzOfficial1" target="_blank">Telegram: @HamzOfficial1</a></li>
+                        <li><a href="https://t.me/HamzOffccc" target="_blank">Telegram: @HamzOffccc</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Link Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#product-tabs">Produk</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 HamzxOfficial. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle">Pesan Produk</h2>
+            <p id="modalDescription">Silakan hubungi kami melalui salah satu kontak di bawah untuk memesan produk ini.</p>
+            <div class="contact-info" style="margin-top: 20px;">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p><a href="https://wa.me/639673015984" target="_blank">+63 967-301-5984</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Telegram</h3>
+                        <p><a href="https://t.me/HamzOfficial1" target="_blank">@HamzOfficial1</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification">
+        Pesan berhasil dikirim!
+    </div>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1000);
+        });
+
+        // HEADER SCROLL EFFECT
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+
+        // MOBILE MENU TOGGLE
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // CLOSE MOBILE MENU WHEN CLICKING ON A LINK
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // PRODUCT TABS
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // TESTIMONIAL SLIDER
+        const track = document.getElementById('testimonial-track');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        function goToSlide(index) {
+            currentSlide = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            // Update active dot
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Add click event to dots
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                goToSlide(index);
+            });
+        });
+
+        // Auto slide
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % dots.length;
+            goToSlide(currentSlide);
+        }, 5000);
+
+        // SCROLL ANIMATIONS
+        const fadeElements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+
+        function checkScroll() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Check on scroll and on load
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // FORM SUBMISSION
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showNotification('Pesan berhasil dikirim! Kami akan segera menghubungi Anda.');
+            contactForm.reset();
+        });
+
+        // SMOOTH SCROLLING FOR ANCHOR LINKS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ADD PULSE ANIMATION TO CALL-TO-ACTION BUTTONS
+        const ctaButtons = document.querySelectorAll('.product-card .btn');
+        ctaButtons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.classList.add('pulse');
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.classList.remove('pulse');
+            });
+        });
+
+        // ADD FLOATING ANIMATION TO SOME ELEMENTS
+        const floatingElements = document.querySelectorAll('.product-card, .testimonial-card, .feature-card');
+        floatingElements.forEach((element, index) => {
+            // Stagger the animation
+            element.style.animationDelay = `${index * 0.1}s`;
+            element.classList.add('floating');
+        });
+
+        // BACK TO TOP FUNCTIONALITY
+        const backToTop = document.getElementById('backToTop');
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // PARTICLE BACKGROUND
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+
+        // ADD GLOW EFFECT TO DISCOUNT BADGE
+        const discountBadge = document.querySelector('.discount-badge');
+        if (discountBadge) {
+            discountBadge.classList.add('glow');
+        }
+
+        // ADD RANDOM ANIMATION TO BUTTONS ON HOVER
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                const animations = ['pulse', 'shake', 'bounce'];
+                const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+                
+                // Remove any existing animation classes
+                this.classList.remove('pulse', 'shake', 'bounce');
+                
+                // Add the random animation
+                this.classList.add(randomAnimation);
+                
+                // Remove the animation after it completes
+                setTimeout(() => {
+                    this.classList.remove(randomAnimation);
+                }, 1000);
+            });
+        });
+
+        // PRODUCT MODAL
+        const productModal = document.getElementById('productModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+
+        // Add event listeners to product buttons
+        document.querySelectorAll('.product-card .btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productName = this.getAttribute('data-product');
+                modalTitle.textContent = `Pesan ${productName}`;
+                modalDescription.textContent = `Silakan hubungi kami melalui salah satu kontak di bawah untuk memesan ${productName}.`;
+                productModal.classList.add('active');
+            });
+        });
+
+        // Close modal when clicking X
+        closeModal.addEventListener('click', function() {
+            productModal.classList.remove('active');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === productModal) {
+                productModal.classList.remove('active');
+            }
+        });
+
+        // NOTIFICATION SYSTEM
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+
+        // DISCOUNT TIMER
+        function updateTimer() {
+            const now = new Date();
+            const target = new Date();
+            target.setDate(now.getDate() + 7); // Set target to 7 days from now
+            
+            const diff = target - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Initial call
+
+        // PROGRESS BAR ANIMATION
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width + '%';
+                }, 500);
+            });
+        }
+
+        // COUNTER ANIMATION
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 200;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current);
+                        setTimeout(updateCounter, 10);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Initialize animations when page loads
+        window.addEventListener('load', () => {
+            animateProgressBars();
+            animateCounters();
+        });
+
+        // TYPING ANIMATION
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing animation for hero text
+        const heroTitle = document.querySelector('.hero h1');
+        if (heroTitle) {
+            const originalText = heroTitle.textContent;
+            heroTitle.textContent = '';
+            setTimeout(() => {
+                typeWriter(heroTitle, originalText, 100);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
